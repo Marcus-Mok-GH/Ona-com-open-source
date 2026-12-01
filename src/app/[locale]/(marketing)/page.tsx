@@ -226,10 +226,10 @@ export default async function Index(props: IIndexProps) {
 
       {/* ── Hero ── */}
       <section className="relative flex min-h-[92svh] flex-col border-b border-[var(--border)]">
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-16 pt-24 sm:px-8 sm:pt-28 md:flex-row md:items-center md:gap-16 md:pt-20">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-16 pt-24 sm:px-8 sm:pt-28 md:pt-20 lg:flex-row lg:items-center lg:gap-16">
           {/* Left column: headline */}
-          <div className="flex-1">
-            <h1 className="text-6xl font-bold leading-[0.88] tracking-tighter text-[var(--text-primary)] md:text-8xl">
+          <div className="min-w-0 flex-1">
+            <h1 className="text-6xl font-bold leading-[0.88] tracking-tighter text-[var(--text-primary)] sm:text-7xl xl:text-8xl">
               <span className="block">Engineered</span>
               <span className="block">For The Agents</span>
             </h1>
@@ -261,7 +261,7 @@ export default async function Index(props: IIndexProps) {
           </div>
 
           {/* Right column: terminal mockup */}
-          <div className="mt-14 w-full max-w-xl shrink-0 md:mt-0 md:w-[46%]">
+          <div className="mt-14 w-full min-w-0 max-w-xl shrink-0 lg:mt-0 lg:w-[46%]">
             <div className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-2xl">
               {/* Window chrome */}
               <div className="flex items-center gap-1.5 border-b border-white/8 px-4 py-3">
