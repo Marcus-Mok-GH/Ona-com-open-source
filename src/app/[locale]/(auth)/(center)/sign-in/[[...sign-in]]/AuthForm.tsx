@@ -185,11 +185,13 @@ function VerifyEmailStep({
 export function AuthForm({
   returnTo,
   initialError,
+  initialMode = 'sign-in',
 }: {
   returnTo: string;
   initialError?: string | null;
+  initialMode?: 'sign-in' | 'sign-up';
 }) {
-  const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in');
+  const [mode, setMode] = useState<'sign-in' | 'sign-up'>(initialMode);
   const [showPassword, setShowPassword] = useState(false);
   const [signInState, submitSignIn, signInPending] = useActionState<AuthFormState, FormData>(
     signInWithEmail,

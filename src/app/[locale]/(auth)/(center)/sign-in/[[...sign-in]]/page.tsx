@@ -7,6 +7,7 @@ type ISignInPageProps = {
   searchParams: Promise<{
     error?: string;
     returnTo?: string;
+    mode?: string;
   }>;
 };
 
@@ -57,6 +58,7 @@ export default async function SignInPage(props: ISignInPageProps) {
     ? searchParams.returnTo
     : defaultReturnTo;
   const errorMessage = searchParams.error ? errorMessages[searchParams.error] || errorMessages.callback_failed : null;
+  const initialMode: 'sign-in' | 'sign-up' = searchParams.mode === 'sign-up' ? 'sign-up' : 'sign-in';
 
   return (
     <div
@@ -96,7 +98,9 @@ export default async function SignInPage(props: ISignInPageProps) {
               for software teams
             </h1>
             <p className="mt-5 text-lg leading-snug tracking-[-0.01em] text-[var(--text-secondary)]">
-              Sign in to assign tasks, review progress, and ship faster — from anywhere, on any device.
+              {initialMode === 'sign-up'
+                ? 'Create a free account, link GitHub, and hand your first task to an agent — no local setup required.'
+                : 'Sign in to assign tasks, review progress, and ship faster — from anywhere, on any device.'}
             </p>
 
             <ul className="mt-10 space-y-6 border-t border-[var(--border)] pt-8 max-sm:hidden">
@@ -129,7 +133,7 @@ export default async function SignInPage(props: ISignInPageProps) {
               className="rounded-2xl border border-[var(--border)] p-6 shadow-xl shadow-black/[0.04] sm:p-8 dark:shadow-black/40"
               style={{ backgroundColor: 'var(--bg-card)' }}
             >
-              <AuthForm returnTo={returnTo} initialError={errorMessage} />
+              <AuthForm returnTo={returnTo} initialError={errorMessage} initialMode={initialMode} />
             </div>
 
             <p className="mt-6 text-center text-xs text-[var(--text-muted)]">

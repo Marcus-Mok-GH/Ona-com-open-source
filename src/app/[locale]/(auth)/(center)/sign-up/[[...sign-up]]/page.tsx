@@ -9,5 +9,5 @@ export default async function SignUpPage(props: ISignUpPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  redirect('/sign-in');
+  redirect('/sign-in?mode=sign-up');
 }
