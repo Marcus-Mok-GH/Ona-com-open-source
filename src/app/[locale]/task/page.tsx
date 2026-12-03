@@ -24,6 +24,9 @@ const AUTONOMY_OPTIONS = [
   { key: 'ona-hands-off', label: 'Hands off experience', description: 'Long-running agent with extended context' },
   { key: 'ona-plan', label: 'Plan mode', description: 'Clarifies requirements and writes plan.md without edits' },
 ] as const;
+// Holds the task text a visitor typed before being sent to the GitHub link flow,
+// so it survives the full-page redirect to Composio and back.
+const PENDING_TASK_AFTER_LINK_KEY = 'ona:pending-task-after-link';
 const PROMPT_SUGGESTIONS = [
   { label: 'Backlog sweep', prompt: 'Inspect connected backlog items, identify one well-scoped engineering task, implement it in a branch, run checks, and prepare a pull request summary.' },
   { label: 'Bug triage', prompt: 'Investigate recent production bug reports or error context, reproduce the likely failure, fix it, and explain the validation steps.' },
@@ -924,6 +927,21 @@ export default function AppPage() {
       if (sessionStorage.getItem('ona:pending-new-chat') === '1') {
         sessionStorage.removeItem('ona:pending-new-chat');
         void createNewChat();
+      } else {
+        // The visitor tried to send a task before linking GitHub. Put their
+        // words back in the composer so the task is not lost.
+        const draft = sessionStorage.getItem(PENDING_TASK_AFTER_LINK_KEY);
+        sessionStorage.removeItem(PENDING_TASK_AFTER_LINK_KEY);
+        if (draft) {
+          setInput(draft);
+          setTimeout(() => {
+            textareaRef.current?.focus();
+            if (textareaRef.current) {
+              textareaRef.current.style.height = 'auto';
+              textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 160)}px`;
+            }
+          }, 0);
+        }
       }
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1641,6 +1659,22 @@ export default function AppPage() {
         });
         if (convRes.status === 403) {
           // Server enforces the Composio GitHub gate for signed-in users.
+          // Undo the optimistic send so the chat is not left spinning behind
+          // the modal, and keep the task so it can go out once GitHub is linked.
+          setConversations(prev => prev.map(c => (
+            c.id === convId
+              ? { ...c, messages: currentConv.messages, title: currentConv.title, activeJobId: null }
+              : c
+          )));
+          setLoading(false);
+          setSandboxBooting(false);
+          setInitialSandboxGate(null);
+          setTodos([]);
+          setInput(trimmed);
+          setPendingImage(imageDataUrl ?? null);
+          try {
+            sessionStorage.setItem(PENDING_TASK_AFTER_LINK_KEY, trimmed);
+          } catch {}
           setLinkGateOpen(true);
           return;
         }
