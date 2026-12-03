@@ -18,11 +18,11 @@ function getSignInPath(locale: string) {
 
 export function GetStartedLink({ children, className, locale }: GetStartedLinkProps) {
   const returnTo = getReturnTo(locale);
-  const signInHref = `${getSignInPath(locale)}?returnTo=${encodeURIComponent(returnTo)}`;
+  const signUpHref = `${getSignInPath(locale)}?mode=sign-up&returnTo=${encodeURIComponent(returnTo)}`;
 
   return (
     <a
-      href={signInHref}
+      href={signUpHref}
       target="_top"
       rel="noreferrer"
       className={className}

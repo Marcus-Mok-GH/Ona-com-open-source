@@ -13,10 +13,10 @@ const navLinks = [
   { label: 'Customers', href: '/customer-stories/' },
 ];
 
-function getLoginHref(locale: string) {
+function getSignUpHref(locale: string) {
   const returnTo = locale === AppConfig.defaultLocale ? '/dashboard' : `/${locale}/dashboard`;
   const signInPath = locale === AppConfig.defaultLocale ? '/sign-in' : `/${locale}/sign-in`;
-  return `${signInPath}?returnTo=${encodeURIComponent(returnTo)}`;
+  return `${signInPath}?mode=sign-up&returnTo=${encodeURIComponent(returnTo)}`;
 }
 
 export function MobileMenu() {
@@ -24,7 +24,7 @@ export function MobileMenu() {
   const { isAuthenticated, isLoading } = useAuth();
   const params = useParams<{ locale?: string }>();
   const locale = AppConfig.locales.includes(params.locale || '') ? params.locale! : AppConfig.defaultLocale;
-  const loginHref = getLoginHref(locale);
+  const signUpHref = getSignUpHref(locale);
   const appHref = AppConfig.defaultLocale === locale ? '/task' : `/${locale}/task`;
 
   return (
@@ -72,7 +72,7 @@ export function MobileMenu() {
                 : !isAuthenticated
                   ? (
                     <a
-                      href={loginHref}
+                      href={signUpHref}
                       target="_top"
                       rel="noreferrer"
                       onClick={() => setOpen(false)}
